@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Turismo Málaga')}"></head>
+<body>
+  <div th:replace="~{fragments/navbar :: navbar}"></div>
+  <div th:replace="~{fragments/flash :: flash}"></div>
+
+  <main class="container py-5">
+    <div class="p-5 mb-4 bg-body-tertiary rounded-3 border">
+      <div class="container-fluid py-4">
+        <h1 class="display-6">Explora Málaga por distritos</h1>
+        <p class="col-md-8 fs-5 text-muted">
+          Parte pública con listado/detalle y zona admin con CRUD protegido por login.
+        </p>
+        <a class="btn btn-primary btn-lg" th:href="@{/distritos}">Ver distritos</a>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">Parte pública</h5>
+            <p class="card-text">Listado y detalle sin necesidad de login.</p>
+            <a th:href="@{/distritos}" class="btn btn-outline-primary">Ir al listado</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">Administración</h5>
+            <p class="card-text">CRUD sólo tras login (rol ADMIN).</p>
+            <a th:href="@{/admin}" class="btn btn-outline-secondary">Panel admin</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

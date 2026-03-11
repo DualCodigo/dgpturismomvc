@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('500')}"></head>
+<body>
+  <div th:replace="~{fragments/navbar :: navbar}"></div>
+  <main class="container py-5">
+    <h1 class="display-6">500 · Error interno</h1>
+    <p class="text-muted">Ha ocurrido un error inesperado.</p>
+    <details class="mt-3">
+      <summary>Detalle técnico</summary>
+      <pre class="mt-2" th:text="${message}"></pre>
+    </details>
+    <a class="btn btn-outline-secondary mt-3" th:href="@{/}">Ir a Home</a>
+  </main>
+  <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

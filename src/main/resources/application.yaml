@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: turismomvc
+
+  data:
+    mongodb:
+      uri: ${MONGO_URI}
+      database: Turismo
+      auto-index-creation: true
+
+  thymeleaf:
+    cache: false
+
+server:
+  port: 8080
+
+app:
+  security:
+    admin:
+      username: ${APP_ADMIN_USER:admin}
+      password: ${APP_ADMIN_PASS:adminpass}
